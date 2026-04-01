@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAED Services</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{transition:0.4s;}
+
+
+header{text-align:center;padding:25px;background:#4CAF50;color:#fff;}
+header h1{font-size:26px;}
+
+.themes button{margin:5px;padding:8px 12px;border:none;border-radius:5px;cursor:pointer;}
+
+.page{display:none;}
+.active{display:block;}
+
+/* LOGIN */
+.login-box{
+    width:330px;
+    margin:50px auto;
+    padding:25px;
+    border-radius:15px;
+    background:#fff;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.login-box input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;}
+.login-box button{width:100%;padding:12px;background:#4CAF50;color:#fff;border:none;border-radius:8px;cursor:pointer;}
+
+/* CARDS */
+.container{display:flex;justify-content:center;flex-wrap:wrap;gap:25px;padding:30px;}
+
+.card,.idt-card{
+    width:260px;
+    padding:25px;
+    border-radius:15px;
+    background:#fff;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    text-align:center;
+    transition:0.3s;
+}
+.card:hover,.idt-card:hover{transform:translateY(-10px);}
+
+.price{font-size:24px;color:#e91e63;margin:12px 0;}
+.buy-btn{padding:10px;border:none;border-radius:8px;background:#2196F3;color:#fff;cursor:pointer;}
+
+/* BUTTON GROUP */
+.btn-group button{
+    margin:5px;
+    padding:8px 10px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.call{background:#28a745;color:#fff;}
+.enquiry{background:#ff9800;color:#fff;}
+
+/* TRUST */
+.trust{
+ text-align:center;
+ padding:40px 20px;
+}
+.trust-box{
+ display:flex;
+ justify-content:center;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-top:20px;
+}
+.trust-card{
+ width:200px;
+ padding:20px;
+ border-radius:12px;
+ background:#fff;
+ box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* QR */
+.qr-popup{
+ display:none;position:fixed;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ background:#fff;padding:25px;border-radius:15px;
+ text-align:center;
+}
+
+footer{text-align:center;padding:15px;background:#333;color:#fff;}
+</style></head><body class="light"><header>
+<h1>CAED Sketch & Assignment Services</h1>
+
+</div>
+</header><!-- LOGIN --><div id="loginPage" class="page active">
+<div class="login-box">
+<h2>Student Login</h2>
+<input type="text" placeholder="Username">
+<input type="text" placeholder="Phone">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+</div><!-- HOME --><div id="homePage" class="page"><div class="container"><div class="card">
+<h3>CAED Sketch Book</h3>
+<div class="price">₹1999</div>
+<button class="buy-btn" onclick="showQR(1999)">Pay</button>
+</div><div class="card">
+<h3>Assignment Writing</h3>
+<div class="price">₹200</div>
+<button class="buy-btn" onclick="showQR(200)">Pay</button>
+</div></div><!-- IDT PROJECTS --><div class="container"><div class="idt-card">
+<h3>Software Project</h3>
+<p>Apps, Websites, UI/UX</p>
+<div class="btn-group">
+<button class="call" onclick="callNow()">Call</button>
+<button class="enquiry" onclick="openPage('softwarePage')">Enquiry</button>
+</div>
+</div><div class="idt-card">
+<h3>Hardware Project</h3>
+<p>IoT, Arduino, Electronics</p>
+<div class="btn-group">
+<button class="call" onclick="callNow()">Call</button>
+<button class="enquiry" onclick="openPage('hardwarePage')">Enquiry</button>
+</div>
+</div></div><!-- TRUST SECTION --><div class="trust">
+<h2>✔ Why Trust Us?</h2>
+<p>We deliver quality and reliable service</p><div class="trust-box">
+<div class="trust-card">😊 100+ Happy Students</div>
+<div class="trust-card">📐 High Quality Work</div>
+<div class="trust-card">⏰ On Time Delivery</div>
+<div class="trust-card">💰 Affordable Price</div>
+</div>
+</div></div><!-- SOFTWARE PAGE --><div id="softwarePage" class="page">
+<div class="container">
+<div class="card">
+<h2>Software Project Enquiry</h2>
+<input type="text" placeholder="Your Name">
+<input type="text" placeholder="Project Idea">
+<button onclick="alert('Enquiry Sent')">Submit</button>
+<button onclick="backHome()">Back</button>
+</div>
+</div>
+</div><!-- HARDWARE PAGE --><div id="hardwarePage" class="page">
+<div class="container">
+<div class="card">
+<h2>Hardware Project Enquiry</h2>
+<input type="text" placeholder="Your Name">
+<input type="text" placeholder="Project Idea">
+<button onclick="alert('Enquiry Sent')">Submit</button>
+<button onclick="backHome()">Back</button>
+</div>
+</div>
+</div><!-- QR --><div class="qr-popup" id="qrBox">
+<h3>Scan & Pay</h3>
+<img id="qrImg" src="">
+<p id="amountText"></p>
+<button onclick="closeQR()">Close</button>
+</div><footer>
+<p>© 2026 CAED Services | Contact: 9876543210</p>
+</footer><script>
+function setTheme(t){document.body.className=t;}
+
+function login(){
+ document.getElementById('loginPage').classList.remove('active');
+ document.getElementById('homePage').classList.add('active');
+}
+
+function showQR(amount){
+ let upi="yourupi@upi";
+ let link=`upi://pay?pa=${upi}&pn=CAED&am=${amount}&cu=INR`;
+ let qr=`https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(link)}`;
+ document.getElementById('qrImg').src=qr;
+ document.getElementById('amountText').innerText="₹"+amount;
+ document.getElementById('qrBox').style.display='block';
+}
+
+function closeQR(){document.getElementById('qrBox').style.display='none';}
+
+function callNow(){
+ window.location.href="tel:9876543210";
+}
+
+function openPage(page){
+ document.getElementById('homePage').classList.remove('active');
+ document.getElementById(page).classList.add('active');
+}
+
+function backHome(){
+ document.getElementById('softwarePage').classList.remove('active');
+ document.getElementById('hardwarePage').classList.remove('active');
+ document.getElementById('homePage').classList.add('active');
+}
+</script></body>
+</html>
